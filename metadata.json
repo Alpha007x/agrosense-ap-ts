@@ -1,0 +1,6 @@
+{
+  "name": "AgroSense AP-TS",
+  "description": "Andhra Pradesh & Telangana Crop Advisory platform aligned with ANGRAU and PJTSAU seasonal recommendations, featuring bilingual English/Telugu support, interactive suitability scoring, sowing-to-harvest calendars, yield comparisons, and a searchable cultivar dataset explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

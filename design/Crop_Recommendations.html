@@ -1,0 +1,876 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Recommendations — AgroSense AP-TS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="648ad81dc6146ab5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6E2D',
+        'on-success': '#FFFFFF',
+        'warning': '#A46B0B',
+        'on-warning': '#060606',
+        'light-primary': '#154212',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A27',
+        'light-on-primary-container': '#9DD090',
+        'light-secondary': '#765934',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED6A7',
+        'light-on-secondary-container': '#795B36',
+        'light-tertiary': '#513200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#704700',
+        'light-on-tertiary-container': '#FAB555',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF9EE',
+        'light-on-background': '#1D1C16',
+        'light-surface': '#FEF9EE',
+        'light-surface-dim': '#DED9D0',
+        'light-surface-bright': '#FEF9EE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F3E9',
+        'light-surface-container': '#F3EDE3',
+        'light-surface-container-high': '#EDE8DE',
+        'light-surface-container-highest': '#E7E2D8',
+        'light-on-surface': '#1D1C16',
+        'light-surface-variant': '#DEE5D7',
+        'light-on-surface-variant': '#42493E',
+        'light-outline': '#72796E',
+        'light-outline-variant': '#C2C9BB',
+        'light-inverse-surface': '#32302A',
+        'light-inverse-on-surface': '#F6F0E6',
+        'light-inverse-primary': '#A1D494',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A1D494',
+        'dark-on-primary': '#0A3909',
+        'dark-primary-container': '#2D5A27',
+        'dark-on-primary-container': '#9DD090',
+        'dark-secondary': '#E6C093',
+        'dark-on-secondary': '#432C0A',
+        'dark-secondary-container': '#5E4421',
+        'dark-on-secondary-container': '#D7B286',
+        'dark-tertiary': '#FFB959',
+        'dark-on-tertiary': '#462B00',
+        'dark-tertiary-container': '#704700',
+        'dark-on-tertiary-container': '#FAB555',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130E',
+        'dark-on-background': '#E7E2D8',
+        'dark-surface': '#15130E',
+        'dark-surface-dim': '#15130E',
+        'dark-surface-bright': '#3B3932',
+        'dark-surface-container-lowest': '#0F0E09',
+        'dark-surface-container-low': '#1D1C16',
+        'dark-surface-container': '#212019',
+        'dark-surface-container-high': '#2C2A23',
+        'dark-surface-container-highest': '#37352E',
+        'dark-on-surface': '#E7E2D8',
+        'dark-surface-variant': '#42493E',
+        'dark-on-surface-variant': '#C2C9BB',
+        'dark-outline': '#8C9387',
+        'dark-outline-variant': '#42493E',
+        'dark-inverse-surface': '#E7E2D8',
+        'dark-inverse-on-surface': '#32302A',
+        'dark-inverse-primary': '#3B6934',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Shared App Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">eco</span>
+        </div>
+        <div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface block">AgroSense AP-TS</span>
+          <span data-i18n="appSubtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Andhra Pradesh &amp; Telangana Crop Advisory</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant">
+        <a href="../crop-recommendations/CropRecommendations.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">recommend</span>
+          <span data-i18n="navRecommend" data-design-text-token="label-md" class="font-label text-label-md">Crop Recommendations</span>
+        </a>
+        <a href="../crop-dataset-explorer/CropDatasetExplorer.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">table_view</span>
+          <span data-i18n="navExplorer" data-design-text-token="label-md" class="font-label text-label-md">Crop Dataset Explorer</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-en" data-lang="en" class="lang-btn px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">EN</button>
+          <button type="button" id="lang-te" data-lang="te" class="lang-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">తెలుగు</button>
+        </div>
+        <span class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">wb_sunny</span>
+          <span data-i18n="daylightPill" data-design-text-token="label-sm" class="font-label text-label-sm">Daylight Mode · ANGRAU &amp; PJTSAU</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-lg items-start">
+
+    <!-- Left Filter Sidebar -->
+    <aside aria-label="Agronomic Filters" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">tune</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Field &amp; Climate Filters</h2>
+        </div>
+        <button id="reset-filters-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Reset</span>
+        </button>
+      </div>
+
+      <!-- State -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="filter-state" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">State</label>
+        <select id="filter-state" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value="Andhra Pradesh" selected>Andhra Pradesh</option>
+          <option value="Telangana">Telangana</option>
+        </select>
+      </div>
+
+      <!-- District -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="filter-district" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">District</label>
+        <select id="filter-district" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value="Guntur" selected>Guntur</option>
+          <option value="Krishna">Krishna</option>
+          <option value="West Godavari">West Godavari</option>
+          <option value="Kurnool">Kurnool</option>
+          <option value="Prakasam">Prakasam</option>
+          <option value="Anantapur">Anantapur</option>
+        </select>
+      </div>
+
+      <!-- Season -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="filter-season" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Season</label>
+        <select id="filter-season" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value="Kharif" selected>Kharif (Jun – Nov)</option>
+          <option value="Rabi">Rabi (Nov – Mar)</option>
+          <option value="Zaid">Zaid / Summer (Mar – Jun)</option>
+        </select>
+      </div>
+
+      <!-- Soil Type -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="filter-soil" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Soil Type</label>
+        <select id="filter-soil" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value="Black Cotton" selected>Black Cotton (Vertisol)</option>
+          <option value="Alluvial">Alluvial (Deltaic)</option>
+          <option value="Red Loam">Red Loam (Alfisols)</option>
+          <option value="Laterite">Laterite</option>
+        </select>
+      </div>
+
+      <!-- Soil pH -->
+      <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+        <div class="flex items-center justify-between">
+          <label for="filter-ph" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Soil pH</label>
+          <span id="ph-value" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">6.8 pH</span>
+        </div>
+        <input id="filter-ph" type="range" min="4.5" max="9.0" step="0.1" value="6.8" class="w-full accent-light-primary cursor-pointer">
+        <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+          <span>4.5</span>
+          <span>7.0</span>
+          <span>9.0</span>
+        </div>
+      </div>
+
+      <!-- Temperature -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <label for="filter-temp" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Avg Temperature</label>
+          <span id="temp-value" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">29 °C</span>
+        </div>
+        <input id="filter-temp" type="range" min="15" max="42" step="1" value="29" class="w-full accent-light-primary cursor-pointer">
+        <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+          <span>15°C</span>
+          <span>28°C</span>
+          <span>42°C</span>
+        </div>
+      </div>
+
+      <!-- Rainfall -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <label for="filter-rain" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Seasonal Rainfall</label>
+          <span id="rain-value" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">880 mm</span>
+        </div>
+        <input id="filter-rain" type="range" min="300" max="1600" step="20" value="880" class="w-full accent-light-primary cursor-pointer">
+        <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+          <span>300 mm</span>
+          <span>950 mm</span>
+          <span>1,600 mm</span>
+        </div>
+      </div>
+
+      <button id="apply-filters-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">analytics</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Update Recommendations</span>
+      </button>
+    </aside>
+
+    <!-- Right Main Dashboard -->
+    <main class="flex flex-col gap-gutter-lg min-w-0">
+
+      <!-- Context Header -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Recommended Crops for <span id="summary-location">Guntur, Andhra Pradesh</span>
+          </h1>
+          <p id="summary-conditions" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+            Kharif season · Black Cotton soil · pH 6.8 · 29 °C · 880 mm rainfall
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">4 Ranked Matches</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Ranked Crop Recommendation Cards -->
+      <section aria-labelledby="ranked-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="ranked-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Top Ranked Crop Recommendations</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Select up to 3 crops to compare below</span>
+        </div>
+
+        <div id="crop-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Cards populated via JS for live filter responsiveness -->
+        </div>
+      </section>
+
+      <!-- Horizontal Sowing-to-Harvest Timeline Bar -->
+      <section aria-labelledby="timeline-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="timeline-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Sowing-to-Harvest Timeline</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">12-month crop calendar showing sowing, active growth, and harvest windows</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sowing</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-sm bg-light-primary-container inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Vegetative &amp; Flowering</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-sm bg-warning inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Harvest</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Month Axis -->
+        <div class="overflow-x-auto">
+          <div class="min-w-[640px] flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-[170px_repeat(12,minmax(0,1fr))] gap-gutter-xs items-center pb-gutter-xs border-b border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Crop Variety</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Jan</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Feb</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Mar</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Apr</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">May</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Jun</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Jul</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Aug</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Sep</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Oct</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Nov</span>
+              <span class="text-center font-mono text-mono-sm text-light-on-surface-variant">Dec</span>
+            </div>
+            <div id="timeline-rows" class="flex flex-col gap-gutter-sm">
+              <!-- Timeline rows populated via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crop Comparison Chart -->
+      <section aria-labelledby="comparison-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="comparison-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Agronomic &amp; Yield Comparison</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Side-by-side comparison across suitability, yield index, water efficiency, and net return</p>
+          </div>
+          <div id="chart-legend" class="flex flex-wrap items-center gap-gutter-md">
+            <!-- Legend populated via JS -->
+          </div>
+        </div>
+
+        <div id="comparison-chart-container" class="flex flex-col gap-gutter-md">
+          <!-- Grouped horizontal bars populated via JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Shared App Footer -->
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-gutter-xl">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        AgroSense AP-TS · Agronomic reference aligned with ANGRAU (Guntur) &amp; PJTSAU (Hyderabad) seasonal advisories.
+      </span>
+      <a href="../crop-dataset-explorer/CropDatasetExplorer.html" class="font-label text-label-md text-light-primary hover:underline">
+        Open Crop Dataset Explorer →
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const DISTRICTS = {
+      "Andhra Pradesh": ["Guntur", "Krishna", "West Godavari", "Kurnool", "Prakasam", "Anantapur"],
+      "Telangana": ["Warangal", "Nizamabad", "Karimnagar", "Nalgonda", "Khammam", "Adilabad"]
+    };
+
+    const CROPS = [
+      {
+        id: "cotton-bt",
+        name: "Cotton (Bt Hybrid)",
+        telugu: "పత్తి (Bt)",
+        seasons: ["Kharif"],
+        soils: ["Black Cotton", "Red Loam"],
+        phRange: [6.0, 8.0],
+        tempRange: [24, 35],
+        rainRange: [650, 1100],
+        duration: "150–165 days",
+        yieldQha: 26,
+        waterMm: 780,
+        returnIndex: 86,
+        waterEff: 82,
+        sowMonths: [6, 7],
+        growMonths: [8, 9, 10],
+        harvestMonths: [11, 12],
+        note: "High boll retention in deep Black Cotton vertisols across Guntur, Prakasam, and Warangal."
+      },
+      {
+        id: "paddy-bpt",
+        name: "Paddy (BPT-5204 Samba Mahsuri)",
+        telugu: "వరి (సాంబ మసూరి)",
+        seasons: ["Kharif", "Rabi"],
+        soils: ["Alluvial", "Black Cotton"],
+        phRange: [5.5, 7.5],
+        tempRange: [22, 34],
+        rainRange: [950, 1500],
+        duration: "135–145 days",
+        yieldQha: 58,
+        waterMm: 1180,
+        returnIndex: 84,
+        waterEff: 58,
+        sowMonths: [6, 7],
+        growMonths: [8, 9, 10],
+        harvestMonths: [11],
+        note: "Fine-grain benchmark cultivar for Krishna-Godavari delta and Nizamabad canal-irrigated tracts."
+      },
+      {
+        id: "chilli-guntur",
+        name: "Chilli (Guntur Sannam S4)",
+        telugu: "మిరప (గుంటూరు సన్నం)",
+        seasons: ["Kharif", "Rabi"],
+        soils: ["Black Cotton", "Red Loam"],
+        phRange: [6.0, 7.5],
+        tempRange: [20, 32],
+        rainRange: [600, 1000],
+        duration: "160–180 days",
+        yieldQha: 42,
+        waterMm: 720,
+        returnIndex: 94,
+        waterEff: 79,
+        sowMonths: [7, 8],
+        growMonths: [9, 10, 11],
+        harvestMonths: [12, 1],
+        note: "Export-grade pungency and color; thrives in well-drained Guntur and Khammam soils."
+      },
+      {
+        id: "redgram-lrg52",
+        name: "Red Gram / Tur (LRG-52)",
+        telugu: "కంది (LRG-52)",
+        seasons: ["Kharif"],
+        soils: ["Red Loam", "Black Cotton", "Laterite"],
+        phRange: [5.8, 7.8],
+        tempRange: [22, 35],
+        rainRange: [550, 950],
+        duration: "145–155 days",
+        yieldQha: 18,
+        waterMm: 540,
+        returnIndex: 76,
+        waterEff: 91,
+        sowMonths: [6, 7],
+        growMonths: [8, 9, 10],
+        harvestMonths: [11, 12],
+        note: "Drought-tolerant pulse ideal for rainfed Kurnool, Nalgonda, and Anantapur."
+      },
+      {
+        id: "maize-dhm117",
+        name: "Maize (DHM-117)",
+        telugu: "మొక్కజొన్న",
+        seasons: ["Kharif", "Rabi", "Zaid"],
+        soils: ["Red Loam", "Alluvial", "Black Cotton"],
+        phRange: [5.8, 7.5],
+        tempRange: [21, 33],
+        rainRange: [500, 900],
+        duration: "100–110 days",
+        yieldQha: 64,
+        waterMm: 580,
+        returnIndex: 80,
+        waterEff: 88,
+        sowMonths: [6, 7],
+        growMonths: [8, 9],
+        harvestMonths: [10],
+        note: "Short-duration high-yield hybrid suited for Karimnagar and West Godavari."
+      },
+      {
+        id: "bengalgram-jg11",
+        name: "Bengal Gram (JG-11)",
+        telugu: "శనగ (JG-11)",
+        seasons: ["Rabi"],
+        soils: ["Black Cotton"],
+        phRange: [6.0, 8.0],
+        tempRange: [16, 28],
+        rainRange: [350, 650],
+        duration: "95–105 days",
+        yieldQha: 20,
+        waterMm: 360,
+        returnIndex: 82,
+        waterEff: 95,
+        sowMonths: [10, 11],
+        growMonths: [12, 1],
+        harvestMonths: [2],
+        note: "Leading Rabi residual-moisture pulse for Kurnool, Prakasam, and Adilabad."
+      },
+      {
+        id: "groundnut-k6",
+        name: "Groundnut (Kadiri-6)",
+        telugu: "వేరుశనగ (కదిరి-6)",
+        seasons: ["Kharif", "Rabi", "Zaid"],
+        soils: ["Red Loam", "Laterite"],
+        phRange: [5.8, 7.2],
+        tempRange: [23, 35],
+        rainRange: [450, 800],
+        duration: "105–115 days",
+        yieldQha: 24,
+        waterMm: 520,
+        returnIndex: 79,
+        waterEff: 86,
+        sowMonths: [6, 7],
+        growMonths: [8, 9],
+        harvestMonths: [10],
+        note: "Reliable pod filling in friable red sandy loams across Anantapur and Nalgonda."
+      }
+    ];
+
+    const stateEl = document.getElementById("filter-state");
+    const districtEl = document.getElementById("filter-district");
+    const seasonEl = document.getElementById("filter-season");
+    const soilEl = document.getElementById("filter-soil");
+    const phEl = document.getElementById("filter-ph");
+    const tempEl = document.getElementById("filter-temp");
+    const rainEl = document.getElementById("filter-rain");
+
+    let selectedForCompare = new Set(["cotton-bt", "chilli-guntur", "redgram-lrg52"]);
+
+    function computeSuitability(crop, filters) {
+      let score = 50;
+      if (crop.seasons.includes(filters.season)) score += 16;
+      if (crop.soils.includes(filters.soil)) {
+        score += crop.soils[0] === filters.soil ? 14 : 9;
+      }
+      const phMid = (crop.phRange[0] + crop.phRange[1]) / 2;
+      if (filters.ph >= crop.phRange[0] && filters.ph <= crop.phRange[1]) {
+        score += Math.max(2, Math.round(7 - Math.abs(filters.ph - phMid) * 3));
+      } else {
+        score -= Math.min(18, Math.round(Math.min(Math.abs(filters.ph - crop.phRange[0]), Math.abs(filters.ph - crop.phRange[1])) * 10));
+      }
+      const tempMid = (crop.tempRange[0] + crop.tempRange[1]) / 2;
+      if (filters.temp >= crop.tempRange[0] && filters.temp <= crop.tempRange[1]) {
+        score += Math.max(1, Math.round(5 - Math.abs(filters.temp - tempMid) * 0.4));
+      } else {
+        score -= Math.min(12, Math.round(Math.min(Math.abs(filters.temp - crop.tempRange[0]), Math.abs(filters.temp - crop.tempRange[1])) * 2));
+      }
+      const rainMid = (crop.rainRange[0] + crop.rainRange[1]) / 2;
+      if (filters.rain >= crop.rainRange[0] && filters.rain <= crop.rainRange[1]) {
+        score += Math.max(1, Math.round(5 - Math.abs(filters.rain - rainMid) / 90));
+      } else {
+        score -= Math.min(14, Math.round(Math.min(Math.abs(filters.rain - crop.rainRange[0]), Math.abs(filters.rain - crop.rainRange[1])) / 45));
+      }
+      return Math.max(42, Math.min(96, score));
+    }
+
+    function getBadgeStyle(score) {
+      if (score >= 85) return "bg-success text-on-success";
+      if (score >= 70) return "bg-light-primary text-light-on-primary";
+      return "bg-warning text-on-warning";
+    }
+
+    function renderDashboard() {
+      const filters = {
+        state: stateEl.value,
+        district: districtEl.value,
+        season: seasonEl.value,
+        soil: soilEl.value,
+        ph: parseFloat(phEl.value),
+        temp: parseInt(tempEl.value, 10),
+        rain: parseInt(rainEl.value, 10)
+      };
+
+      document.getElementById("ph-value").textContent = `${filters.ph.toFixed(1)} pH`;
+      document.getElementById("temp-value").textContent = `${filters.temp} °C`;
+      document.getElementById("rain-value").textContent = `${filters.rain.toLocaleString()} mm`;
+      document.getElementById("summary-location").textContent = `${filters.district}, ${filters.state}`;
+      document.getElementById("summary-conditions").textContent =
+        `${filters.season} season · ${filters.soil} soil · pH ${filters.ph.toFixed(1)} · ${filters.temp} °C · ${filters.rain.toLocaleString()} mm rainfall`;
+
+      const ranked = CROPS
+        .map(crop => ({ ...crop, score: computeSuitability(crop, filters) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4);
+
+      const cardsGrid = document.getElementById("crop-cards-grid");
+      cardsGrid.innerHTML = ranked.map((crop, idx) => {
+        const isChecked = selectedForCompare.has(crop.id);
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
+          >
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rank #${idx + 1} · ${crop.telugu}</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-gutter-xs">${crop.name}</h3>
+                </div>
+                <span
+                  data-component-id="badge-success"
+                  data-component-type="badge"
+                  data-component-variant="success"
+                  role="status"
+                  class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${getBadgeStyle(crop.score)}"
+                >
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">${crop.score}% Match</span>
+                </span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">${crop.note}</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Avg Yield</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${crop.yieldQha} q/ha</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Water Need</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${crop.waterMm} mm</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Duration</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${crop.duration}</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">pH ${crop.phRange[0]}–${crop.phRange[1]}</span>
+                <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                  <input type="checkbox" data-crop-id="${crop.id}" class="compare-toggle rounded border-light-outline-variant text-light-primary focus:ring-light-primary" ${isChecked ? "checked" : ""}>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Compare</span>
+                </label>
+              </footer>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".compare-toggle").forEach(cb => {
+        cb.addEventListener("change", (e) => {
+          const id = e.target.getAttribute("data-crop-id");
+          if (e.target.checked) {
+            if (selectedForCompare.size >= 3) {
+              const first = selectedForCompare.values().next().value;
+              selectedForCompare.delete(first);
+            }
+            selectedForCompare.add(id);
+          } else if (selectedForCompare.size > 1) {
+            selectedForCompare.delete(id);
+          }
+          renderDashboard();
+        });
+      });
+
+      // Render Timeline Rows
+      const timelineEl = document.getElementById("timeline-rows");
+      timelineEl.innerHTML = ranked.map(crop => {
+        const cells = Array.from({ length: 12 }, (_, mIdx) => {
+          const monthNum = mIdx + 1;
+          let cls = "bg-light-surface-container-low";
+          let label = "";
+          if (crop.sowMonths.includes(monthNum)) {
+            cls = "bg-light-primary";
+            label = "Sow";
+          } else if (crop.growMonths.includes(monthNum)) {
+            cls = "bg-light-primary-container";
+            label = "Grow";
+          } else if (crop.harvestMonths.includes(monthNum)) {
+            cls = "bg-warning";
+            label = "Harv";
+          }
+          return `<div class="h-7 rounded-sm ${cls} flex items-center justify-center" title="${crop.name}: ${label || 'Fallow'}">
+            ${label ? `<span class="font-label text-label-sm ${cls === 'bg-warning' ? 'text-on-warning' : 'text-light-on-primary'}">${label}</span>` : ""}
+          </div>`;
+        }).join("");
+
+        return `
+          <div class="grid grid-cols-[170px_repeat(12,minmax(0,1fr))] gap-gutter-xs items-center">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface pr-gutter-sm">${crop.name.split(" (")[0]}</span>
+            ${cells}
+          </div>
+        `;
+      }).join("");
+
+      // Render Comparison Chart
+      const compared = ranked.filter(c => selectedForCompare.has(c.id));
+      const activeCompare = compared.length > 0 ? compared : ranked.slice(0, 3);
+      const barColors = ["bg-light-primary", "bg-light-secondary", "bg-warning"];
+
+      document.getElementById("chart-legend").innerHTML = activeCompare.map((c, i) => `
+        <span class="inline-flex items-center gap-gutter-xs">
+          <span class="w-3 h-3 rounded-sm ${barColors[i % 3]} inline-block"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">${c.name.split(" (")[0]}</span>
+        </span>
+      `).join("");
+
+      const metrics = [
+        { label: "Suitability Score (%)", getVal: c => c.score, max: 100, unit: "%" },
+        { label: "Expected Yield (q/ha)", getVal: c => c.yieldQha, max: 70, unit: " q/ha" },
+        { label: "Water Efficiency Index", getVal: c => c.waterEff, max: 100, unit: "/100" },
+        { label: "Net Return Potential", getVal: c => c.returnIndex, max: 100, unit: "/100" }
+      ];
+
+      document.getElementById("comparison-chart-container").innerHTML = metrics.map(m => `
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">${m.label}</span>
+          <div class="flex flex-col gap-gutter-xs">
+            ${activeCompare.map((c, i) => {
+              const val = m.getVal(c);
+              const pct = Math.round((val / m.max) * 100);
+              return `
+                <div class="grid grid-cols-[120px_1fr_68px] gap-gutter-sm items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${c.name.split(" (")[0]}</span>
+                  <div class="h-4 rounded-sm bg-light-surface-container-low overflow-hidden border border-light-outline-variant">
+                    <div class="h-full ${barColors[i % 3]}" style="width: ${pct}%"></div>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface text-right tabular-nums">${val}${m.unit}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    stateEl.addEventListener("change", () => {
+      const list = DISTRICTS[stateEl.value] || [];
+      districtEl.innerHTML = list.map(d => `<option value="${d}">${d}</option>`).join("");
+      renderDashboard();
+    });
+
+    [districtEl, seasonEl, soilEl, phEl, tempEl, rainEl].forEach(el => {
+      el.addEventListener("input", renderDashboard);
+      el.addEventListener("change", renderDashboard);
+    });
+
+    document.getElementById("apply-filters-btn").addEventListener("click", renderDashboard);
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      stateEl.value = "Andhra Pradesh";
+      districtEl.innerHTML = DISTRICTS["Andhra Pradesh"].map(d => `<option value="${d}">${d}</option>`).join("");
+      districtEl.value = "Guntur";
+      seasonEl.value = "Kharif";
+      soilEl.value = "Black Cotton";
+      phEl.value = "6.8";
+      tempEl.value = "29";
+      rainEl.value = "880";
+      selectedForCompare = new Set(["cotton-bt", "chilli-guntur", "redgram-lrg52"]);
+      renderDashboard();
+    });
+
+    const UI_TE = {
+      appSubtitle: "ఆంధ్రప్రదేశ్ & తెలంగాణ పంట సలహా వేదిక",
+      navRecommend: "పంట సిఫార్సులు",
+      navExplorer: "పంట డేటాసెట్",
+      daylightPill: "డేలైట్ మోడ్ · ANGRAU & PJTSAU",
+      filtersTitle: "పొలం & వాతావరణ ఫిల్టర్లు",
+      resetBtn: "రీసెట్",
+      applyBtn: "సిఫార్సులు చూపు",
+      rankedHeading: "ఉత్తమ పంట సిఫార్సులు",
+      timelineHeading: "విత్తనం నుండి కోత కాలక్రమం",
+      comparisonHeading: "దిగుబడి & అనుకూలత పోలిక"
+    };
+
+    const UI_EN = {
+      appSubtitle: "Andhra Pradesh & Telangana Crop Advisory",
+      navRecommend: "Crop Recommendations",
+      navExplorer: "Crop Dataset Explorer",
+      daylightPill: "Daylight Mode · ANGRAU & PJTSAU",
+      filtersTitle: "Field & Climate Filters",
+      resetBtn: "Reset",
+      applyBtn: "Update Recommendations",
+      rankedHeading: "Top Ranked Crop Recommendations",
+      timelineHeading: "Sowing-to-Harvest Timeline",
+      comparisonHeading: "Agronomic & Yield Comparison"
+    };
+
+    let currentLang = "en";
+    try {
+      const saved = localStorage.getItem("agrosense_lang");
+      if (saved === "te" || saved === "en") currentLang = saved;
+    } catch (e) {}
+
+    function applyLang() {
+      const dict = currentLang === "te" ? UI_TE : UI_EN;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      const rankedH = document.getElementById("ranked-heading");
+      if (rankedH) rankedH.textContent = dict.rankedHeading;
+      const timelineH = document.getElementById("timeline-heading");
+      if (timelineH) timelineH.textContent = dict.timelineHeading;
+      const compH = document.getElementById("comparison-heading");
+      if (compH) compH.textContent = dict.comparisonHeading;
+      const applySpan = document.querySelector("#apply-filters-btn span:last-child");
+      if (applySpan) applySpan.textContent = dict.applyBtn;
+      const resetSpan = document.querySelector("#reset-filters-btn span");
+      if (resetSpan) resetSpan.textContent = dict.resetBtn;
+      const filterTitle = document.querySelector("aside h2");
+      if (filterTitle) filterTitle.textContent = dict.filtersTitle;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const active = btn.getAttribute("data-lang") === currentLang;
+        btn.className = active
+          ? "lang-btn px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change"
+          : "lang-btn px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change";
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.getAttribute("data-lang");
+        try { localStorage.setItem("agrosense_lang", currentLang); } catch (e) {}
+        applyLang();
+        renderDashboard();
+      });
+    });
+
+    applyLang();
+    renderDashboard();
+  </script>
+
+
+</body></html>
